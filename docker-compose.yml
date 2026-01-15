@@ -1,27 +1,14 @@
 version: '3.8'
 
 services:
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile.server
-    ports:
-      - "4000:4000"
-    environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
-    networks:
-      - app-network
-
-  frontend:
+  app:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
     environment:
-      - BACKEND_URL=http://backend:4000
-    depends_on:
-      - backend
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
     networks:
       - app-network
 

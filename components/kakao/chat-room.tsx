@@ -145,7 +145,7 @@ export default function ChatRoom({ chatId, chatName, onNavigate, userId }: ChatR
 
     // Socket Connection
     // Since Next.js proxying /api, we need to point socket to backend port (4000)
-    socketRef.current = io(process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:4000');
+    socketRef.current = io(); // Connects to same origin by default
 
     socketRef.current.on('connect', () => {
       console.log('Socket connected:', socketRef.current?.id);

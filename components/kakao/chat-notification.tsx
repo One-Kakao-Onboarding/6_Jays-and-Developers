@@ -71,7 +71,7 @@ export default function ChatNotification({ userId, currentChatName, onToastClick
 
         // Dynamic import socket.io-client
         import("socket.io-client").then(({ io }) => {
-            const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:4000")
+            const socket = io() // Connects to same origin by default
 
             socket.on("connect", () => {
                 console.log("Global notification socket connected:", socket.id)
