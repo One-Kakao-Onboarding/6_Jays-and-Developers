@@ -1,0 +1,5 @@
+
+> kakaotalk-web@1.0.0 server
+> node server.js
+
+Server running on http://localhost:4000
