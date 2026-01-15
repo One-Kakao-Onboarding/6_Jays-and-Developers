@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
@@ -16,6 +17,13 @@ const io = new Server(httpServer, {
     methods: ["GET", "POST"]
   }
 });
+
+
+if (!process.env.GEMINI_API_KEY) {
+  console.error("CRITICAL ERROR: GEMINI_API_KEY is missing in environment variables!");
+} else {
+  console.log("Gemini API Key loaded (length: " + process.env.GEMINI_API_KEY.length + ")");
+}
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
